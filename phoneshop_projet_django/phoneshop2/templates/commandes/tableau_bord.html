@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Tableau de bord des ventes</h1>
+<p><strong>Chiffre d'affaires :</strong> {{ chiffre }} FCFA ({{ nb_payees }} commandes payées)</p>
+<h2>Commandes par statut</h2>
+<table><tr><th>Statut</th><th>Nombre</th></tr>{% for s in par_statut %}<tr><td>{{ s.statut }}</td><td>{{ s.n }}</td></tr>{% endfor %}</table>
+<h2>Produits les plus vendus</h2>
+<table><tr><th>Produit</th><th>Quantité</th></tr>{% for p in top %}<tr><td>{{ p.nom }}</td><td>{{ p.v }}</td></tr>{% empty %}<tr><td colspan="2">Aucune vente.</td></tr>{% endfor %}</table>
+{% endblock %}

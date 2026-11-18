@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenu %}
+<section class="carte" style="background:var(--vert);color:#fff;padding:24px;margin-bottom:16px">
+  <h1 style="margin:0">Livraison au Cameroun</h1>
+  <p>Payez par MTN MoMo ou Orange Money. Retour possible sous 7 jours.</p>
+  <a class="btn secondaire" href="{% url 'catalogue:liste' %}" style="align-self:flex-start">Voir le catalogue</a>
+</section>
+<p>{% for m in marques %}<a class="badge" href="{% url 'catalogue:liste' %}?marque={{ m.pk }}">{{ m.nom }}</a> {% endfor %}</p>
+<h2>Meilleures ventes</h2>
+<div class="grille">{% for p in populaires %}{% include "catalogue/_carte.html" %}{% empty %}<p>Aucun produit pour le moment.</p>{% endfor %}</div>
+{% endblock %}

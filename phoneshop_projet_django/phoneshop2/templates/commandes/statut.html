@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titre %}Commande #{{ commande.pk }} - PhoneShop{% endblock %}
+{% block contenu %}
+<h1>Commande #{{ commande.pk }}</h1>
+<div id="statut" class="statut {{ commande.statut }}">
+  {% if commande.statut == "PENDING" %}Statut : PENDING - confirmez le paiement sur votre téléphone (saisissez votre code PIN).
+  {% elif commande.statut == "PAID" %}Paiement confirmé. Merci pour votre achat !
+  {% elif commande.statut == "FAILED" %}Le paiement a échoué. Vous pouvez réessayer depuis votre panier.
+  {% else %}{{ commande.get_statut_display }}{% endif %}
+</div>
+{% if commande.statut == "PENDING" and paiement %}
+<p>Une demande de paiement a été envoyée au numéro {{ paiement.numero_mobile }}. Saisissez votre code PIN {{ paiement.get_operateur_display }} pour confirmer l'achat.
+{% if paiement.ussd_code %}Si vous ne recevez rien, composez le code : <strong>{{ paiement.ussd_code }}</strong>.{% endif %}</p>
+{% endif %}
+<table style="margin-top:16px">
+  <tr><th>Produit</th><th>Quantité</th><th>Prix payé</th><th>Total</th></tr>
+  {% for l in commande.lignes.all %}<tr><td>{{ l.produit.nom }}</td><td>{{ l.quantite }}</td><td>{{ l.prix_unitaire_achat }} FCFA</td><td>{{ l.total }} FCFA</td></tr>{% endfor %}
+  <tr><th colspan="3">Total</th><th>{{ commande.montant_total }} FCFA</th></tr>
+</table>
+{% if commande.statut == "PENDING" %}
+<script>
+  // Interroge le serveur toutes les 5 secondes jusqu'à la réception du webhook
+  (function () {
+    var t = setInterval(function () {
+      fetch("{% url 'commandes:statut_json' commande.pk %}").then(function (r) { return r.json(); }).then(function (d) {
+        if (d.statut !== "PENDING") { clearInterval(t); location.reload(); }
+      });
+    }, 5000);
+  })();
+</script>
+{% endif %}
+{% endblock %}

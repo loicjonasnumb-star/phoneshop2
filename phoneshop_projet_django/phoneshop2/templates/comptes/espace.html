@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Mon compte</h1>
+<p>{{ user.first_name }} - {{ user.email }}</p>
+<form method="post" action="{% url 'comptes:deconnexion' %}">{% csrf_token %}<button class="btn secondaire" type="submit">Se déconnecter</button></form>
+<h2>Mes commandes</h2>
+<table><tr><th>N°</th><th>Date</th><th>Statut</th><th>Total</th></tr>
+{% for c in commandes %}<tr><td><a href="{% url 'commandes:statut' c.pk %}">#{{ c.pk }}</a></td><td>{{ c.date_commande|date:"d/m/Y H:i" }}</td><td>{{ c.get_statut_display }}</td><td>{{ c.montant_total }} FCFA</td></tr>
+{% empty %}<tr><td colspan="4">Aucune commande.</td></tr>{% endfor %}</table>
+<h2>Mes adresses</h2>
+<ul>{% for a in adresses %}<li>{{ a }}
+  <form method="post" action="{% url 'comptes:adresse_supprimer' a.pk %}" style="display:inline">{% csrf_token %}<button class="btn danger" type="submit">Supprimer</button></form></li>{% empty %}<li>Aucune adresse.</li>{% endfor %}</ul>
+<form method="post" action="{% url 'comptes:adresse_ajouter' %}" class="formulaire">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Ajouter l'adresse</button></form>
+{% endblock %}

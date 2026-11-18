@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}PhoneShop Cameroun{% endblock %}</title>
+  <meta name="description" content="{% block description %}Smartphones neufs et reconditionnés, paiement Mobile Money et livraison au Cameroun.{% endblock %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+  <div class="conteneur barre">
+    <a class="logo" href="{% url 'catalogue:accueil' %}">PhoneShop</a>
+    <form class="recherche" method="get" action="{% url 'catalogue:liste' %}">
+      <input type="search" name="q" value="{{ q|default:'' }}" placeholder="Rechercher un téléphone..." aria-label="Rechercher">
+      <button class="btn secondaire" type="submit">Rechercher</button>
+    </form>
+    <nav>
+      <a href="{% url 'catalogue:liste' %}">Catalogue</a>
+      <a href="{% url 'panier:voir' %}">Panier ({{ panier_count }})</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'comptes:espace' %}">Mon compte</a>
+        {% if user.is_staff %}<a href="{% url 'commandes:tableau_bord' %}">Ventes</a>{% endif %}
+      {% else %}
+        <a href="{% url 'comptes:connexion' %}">Connexion</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="conteneur">
+  {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block contenu %}{% endblock %}
+</main>
+<footer>
+  <div class="conteneur">
+    <a href="{% url 'pages:mentions' %}">Mentions légales</a>
+    <a href="{% url 'pages:cgv' %}">CGV</a>
+    <a href="{% url 'pages:retours' %}">Retours sous 7 jours</a>
+    <a href="{% url 'pages:confidentialite' %}">Confidentialité</a>
+    <p>PhoneShop Cameroun - projet académique GI 343, IUT de Douala</p>
+  </div>
+</footer>
+<div id="bandeau-consentement" class="bandeau" role="dialog" aria-label="Consentement">
+  <span>Ce site utilise des cookies de session nécessaires à son fonctionnement. Voir la <a href="{% url 'pages:confidentialite' %}">politique de confidentialité</a>.</span>
+  <button class="btn" data-choix="accepte">Accepter</button>
+  <button class="btn secondaire" data-choix="refuse">Refuser</button>
+</div>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

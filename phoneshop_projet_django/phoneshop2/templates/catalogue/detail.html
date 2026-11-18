@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titre %}{{ produit.nom }} - PhoneShop{% endblock %}
+{% block description %}{{ produit.nom }} : {{ produit.prix_actuel }} FCFA, {{ produit.get_etat_display }}.{% endblock %}
+{% block contenu %}
+<a href="{% url 'catalogue:liste' %}">&larr; Retour au catalogue</a>
+<div class="carte" style="margin-top:12px">
+  {% if produit.image %}<img src="{{ produit.image.url }}" alt="{{ produit.nom }}" style="max-width:420px">{% else %}<div class="vignette" style="max-width:420px">Photo</div>{% endif %}
+  <h1>{{ produit.nom }}</h1>
+  <span class="prix" style="font-size:1.4rem">{{ produit.prix_actuel }} FCFA</span>
+  <span><span class="badge">{{ produit.get_etat_display }}</span>
+    {% if produit.stock > 0 %}<span class="badge">En stock : {{ produit.stock }}</span>{% else %}<span class="badge rupture">Indisponible</span>{% endif %}</span>
+  <p>{{ produit.description }}</p>
+  <ul>
+    <li>Marque : {{ produit.marque }}</li>
+    {% if produit.stockage_go %}<li>Stockage : {{ produit.stockage_go }} Go</li>{% endif %}
+    <li>Garantie et <a href="{% url 'pages:retours' %}">retour sous 7 jours</a></li>
+  </ul>
+  {% if produit.stock > 0 %}<form method="post" action="{% url 'panier:ajouter' produit.pk %}">{% csrf_token %}<button class="btn" type="submit">Ajouter au panier</button></form>{% endif %}
+</div>
+{% if similaires %}<h2>Vous aimerez aussi</h2><div class="grille">{% for p in similaires %}{% include "catalogue/_carte.html" %}{% endfor %}</div>{% endif %}
+{% endblock %}

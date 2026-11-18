@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titre %}Mon panier - PhoneShop{% endblock %}
+{% block contenu %}
+<h1>Mon panier</h1>
+{% if lignes %}
+<table>
+  <tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Total</th><th></th></tr>
+  {% for l in lignes %}
+  <tr>
+    <td>{{ l.produit.nom }}</td>
+    <td>{{ l.produit.prix_actuel }} FCFA</td>
+    <td>
+      <form method="post" action="{% url 'panier:modifier' l.produit.pk %}" style="display:flex;gap:6px">{% csrf_token %}
+        <input type="number" name="quantite" value="{{ l.quantite }}" min="0" max="{{ l.produit.stock }}" style="width:80px">
+        <button class="btn secondaire" type="submit">OK</button>
+      </form>
+    </td>
+    <td>{{ l.total }} FCFA</td>
+    <td><form method="post" action="{% url 'panier:retirer' l.produit.pk %}">{% csrf_token %}<button class="btn danger" type="submit">Retirer</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+<p><strong>Total : {{ total }} FCFA</strong></p>
+<a class="btn" href="{% url 'commandes:passer' %}">Commander</a>
+{% else %}
+<p>Votre panier est vide.</p><a class="btn" href="{% url 'catalogue:liste' %}">Voir le catalogue</a>
+{% endif %}
+{% endblock %}

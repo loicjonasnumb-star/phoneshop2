@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titre %}Catalogue - PhoneShop{% endblock %}
+{% block contenu %}
+<h1>Catalogue</h1>
+<form class="filtres" method="get">
+  <div><label>Recherche</label><input type="search" name="q" value="{{ q }}"></div>
+  <div><label>Marque</label>
+    <select name="marque"><option value="">Toutes</option>
+      {% for m in marques %}<option value="{{ m.pk }}" {% if valeurs.marque == m.pk|stringformat:"s" %}selected{% endif %}>{{ m.nom }}</option>{% endfor %}
+    </select></div>
+  <div><label>Catégorie</label>
+    <select name="categorie"><option value="">Toutes</option>
+      {% for c in categories %}<option value="{{ c.pk }}" {% if valeurs.categorie == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.nom }}</option>{% endfor %}
+    </select></div>
+  <div><label>État</label>
+    <select name="etat"><option value="">Tous</option>
+      <option value="neuf" {% if valeurs.etat == "neuf" %}selected{% endif %}>Neuf</option>
+      <option value="reconditionne" {% if valeurs.etat == "reconditionne" %}selected{% endif %}>Reconditionné</option>
+    </select></div>
+  <div><label>Prix max (FCFA)</label><input type="number" name="prix_max" min="0" value="{{ valeurs.prix_max|default:'' }}"></div>
+  <div><label>Stockage (Go)</label><input type="number" name="stockage" min="0" value="{{ valeurs.stockage|default:'' }}"></div>
+  <div><label>Tri</label>
+    <select name="tri">
+      <option value="recent">Nouveautés</option>
+      <option value="prix_asc" {% if valeurs.tri == "prix_asc" %}selected{% endif %}>Prix croissant</option>
+      <option value="prix_desc" {% if valeurs.tri == "prix_desc" %}selected{% endif %}>Prix décroissant</option>
+    </select></div>
+  <div><button class="btn" type="submit">Filtrer</button></div>
+</form>
+<div class="grille">{% for p in page_obj %}{% include "catalogue/_carte.html" %}{% empty %}<p>Aucun produit trouvé.</p>{% endfor %}</div>
+<div class="pagination">
+  {% if page_obj.has_previous %}<a class="btn secondaire" href="?{{ params }}&page={{ page_obj.previous_page_number }}">Précédent</a>{% endif %}
+  <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a class="btn secondaire" href="?{{ params }}&page={{ page_obj.next_page_number }}">Suivant</a>{% endif %}
+</div>
+{% endblock %}

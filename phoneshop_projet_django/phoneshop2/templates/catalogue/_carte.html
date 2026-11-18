@@ -1,0 +1,14 @@
+<article class="carte">
+  <a href="{{ p.get_absolute_url }}">
+    {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.nom }}" loading="lazy">{% else %}<div class="vignette">Photo</div>{% endif %}
+  </a>
+  <strong><a href="{{ p.get_absolute_url }}">{{ p.nom }}</a></strong>
+  <span class="prix">{{ p.prix_actuel }} FCFA</span>
+  <span>
+    <span class="badge">{{ p.get_etat_display }}</span>
+    {% if p.stock <= 0 %}<span class="badge rupture">Indisponible</span>{% endif %}
+  </span>
+  {% if p.stock > 0 %}
+  <form method="post" action="{% url 'panier:ajouter' p.pk %}">{% csrf_token %}<button class="btn" type="submit">Ajouter au panier</button></form>
+  {% endif %}
+</article>

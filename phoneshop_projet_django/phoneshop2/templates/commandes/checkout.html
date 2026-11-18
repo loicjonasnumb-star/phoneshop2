@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titre %}Commande - PhoneShop{% endblock %}
+{% block contenu %}
+<h1>Finaliser la commande</h1>
+<table>
+  {% for l in lignes %}<tr><td>{{ l.produit.nom }} x {{ l.quantite }}</td><td>{{ l.total }} FCFA</td></tr>{% endfor %}
+  <tr><th>Total</th><th>{{ total }} FCFA</th></tr>
+</table>
+<form method="post" class="formulaire" style="margin-top:16px">{% csrf_token %}
+  <h2>Livraison</h2>
+  {{ form.non_field_errors }}
+  <p>{{ form.ville.label_tag }} {{ form.ville }} {{ form.ville.errors }}</p>
+  <p>{{ form.quartier.label_tag }} {{ form.quartier }}</p>
+  <p>{{ form.details.label_tag }} {{ form.details }}</p>
+  <h2>Paiement Mobile Money</h2>
+  <p>{{ form.operateur }} {{ form.operateur.errors }}</p>
+  <p>{{ form.numero_mobile.label_tag }} {{ form.numero_mobile }} {{ form.numero_mobile.errors }}</p>
+  <p>{{ form.cgv }} {{ form.cgv.label_tag }} {{ form.cgv.errors }}</p>
+  <p>Retour possible sous 7 jours : <a href="{% url 'pages:retours' %}">politique de retour</a>.</p>
+  <button class="btn" type="submit">Payer {{ total }} FCFA</button>
+</form>
+{% endblock %}

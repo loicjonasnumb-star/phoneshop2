@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titre %}CGV - PhoneShop{% endblock %}
+{% block contenu %}
+<h1>Conditions générales de vente</h1>
+<h2>1. Prix</h2><p>Les prix sont indiqués en FCFA. Le prix payé est celui affiché au moment de la commande.</p>
+<h2>2. Commande et paiement</h2><p>La commande est validée après confirmation du paiement par Mobile Money (MTN MoMo ou Orange Money).</p>
+<h2>3. Livraison</h2><p>Livraison à l'adresse indiquée. Les délais et frais sont précisés avant le paiement [à compléter].</p>
+<h2>4. Garantie</h2><p>Les téléphones neufs et reconditionnés bénéficient de la garantie indiquée sur la fiche produit.</p>
+<h2>5. Droit de retour</h2><p>Voir la <a href="{% url 'pages:retours' %}">politique de retour de 7 jours</a>.</p>
+{% endblock %}
